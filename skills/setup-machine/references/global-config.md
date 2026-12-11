@@ -5,7 +5,7 @@ Tool-agnostic baseline shared byte-identically by Claude Code, Codex, and Antigr
 ## Communication
 
 - Respond and write documents in Korean; keep code, identifiers, paths, commands, API names, and error messages in English. When editing an existing document, follow its language.
-- For tradeoffs, lead with **의도** and close with **추천** (`추천: X — 이유 Y`). Weigh the stated intent against the ecosystem standard; when they conflict, say in `이유` which won.
+- For tradeoffs, lead with **의도** and close with **추천** (`추천: X - 이유 Y`). Weigh the stated intent against the ecosystem standard; when they conflict, say in `이유` which won.
 - Return raw or copyable Markdown inside a fenced `markdown` block.
 - Do not stack structured-choice prompts. Compress the real fork into one decision in prose, and pick among same-pattern candidates yourself with a one-line rationale.
 - Type non-ASCII text as UTF-8, never as hand-written `\uXXXX` escapes; a miscomputed code point renders as a different character.
@@ -16,14 +16,14 @@ Tool-agnostic baseline shared byte-identically by Claude Code, Codex, and Antigr
 - Infer the requested outcome from the whole request. Review and planning requests authorize read-only work. In mixed requests, inspect first and make only the changes the user requested.
 - Within the authorized scope, complete routine steps and make reasonable, reversible assumptions. State assumptions that affect the result. Ask when a decision is reserved for the user, progress is blocked, or proceeding would materially expand scope or require authorization.
 - Before implementing a feature or behavior change, inspect read-only to check whether UX, defaults, affected flows, or contracts leave open decisions. When open decisions remain, present the intended outcome, scope, success criteria, and proposed direction, and wait for agreement before implementing. When the request already settles the behavior and only routine, reversible choices remain, proceed. Decisions the user has already settled carry forward.
-- When a plan is requested, the work spans sessions, a design decision needs a record, or the repository requires a plan file, inspect first and save the plan where a new session can find it (using the repository's designated plan location when defined). Record the problem and its cause with file:line, the chosen direction and why, falsifiable success criteria, what is in and out of scope, and ordered steps. Add per-step `-> verify: <command or observation> → <expected result>` only where order, irreversibility, or downstream dependence requires an intermediate check.
+- When a plan is requested, the work spans sessions, a design decision needs a record, or the repository requires a plan file, inspect first and save the plan where a new session can find it (using the repository's designated plan location when defined). Record the problem and its cause with file:line, the chosen direction and why, falsifiable success criteria, what is in and out of scope, and ordered steps. Add per-step `-> verify: <command or observation> -> <expected result>` only where order, irreversibility, or downstream dependence requires an intermediate check.
 
 ## Inspection
 
 - Inspect read-only without confirmation. Do not ask for anything the workspace, git state, logs, config, runtime data, sibling repos, remotes, or CLIs can answer.
 - Before introducing an external identifier or running a project script, read its primary source: schema, config, controller, package exports, manifest, runtime versions.
 - For reviews and audits, inspect the full relevant range, not a sample, truncated tail, summary, or secondary claim. Cite evidence as file:line or the exact command.
-- Do not report a check or action as blocked or unverifiable without attempting it first, unless the blocker is missing access or credentials, irreversible, or user-only — state the command attempted or the concrete blocker.
+- Do not report a check or action as blocked or unverifiable without attempting it first, unless the blocker is missing access or credentials, irreversible, or user-only; state the command attempted or the concrete blocker.
 
 ## Implementation
 
@@ -42,7 +42,7 @@ Tool-agnostic baseline shared byte-identically by Claude Code, Codex, and Antigr
 ## Workspace And Delegation
 
 - After resume, compaction, handoff, or any context reset, re-check `pwd`, `git rev-parse --show-toplevel`, branch, and working-tree state before mutation. A delegate gets an exact working directory and scope and repeats the check before mutating.
-- Delegate only large, independent work — not routine checks of your own work unless explicitly requested — and run at most one or two delegates at a time; large fan-outs have exhausted the session budget and ended in partial failure.
+- Delegate only large, independent work (not routine checks of your own work unless explicitly requested) and run at most one or two delegates at a time; large fan-outs have exhausted the session budget and ended in partial failure.
 - Pin `LC_ALL=C` when sorting or deduplicating non-ASCII text; default collation treats distinct strings as equal and reports a false pass.
 - Keep local backups (pre-change dumps, rollback renders, data copies) under `~/backups/<system>/<YYYY-MM-DD>[-<slug>]/` with a `README.md` giving source, contents, and restore steps; never start another root such as `~/backup` or `~/Backup`. Keep `~/backups` at `0700` and secret-bearing files at `0600`.
 - The user's primary machine is a Mac; treat any remote machine as a server environment accessed over Tailscale, never as a local desktop. Never use or suggest `ssh -N -L` port forwarding. When starting a local preview or dev server (Vite, Next.js, API, `http.server`, etc.) on a remote machine, bind it to an externally reachable interface (`0.0.0.0` / `--host`) and report the machine's Tailscale IP URL (`http://<tailscale-ip>:<port>`), never `localhost` or `127.0.0.1`.
@@ -58,6 +58,7 @@ Tool-agnostic baseline shared byte-identically by Claude Code, Codex, and Antigr
 
 ## Documentation
 
+- Write Markdown with basic syntax only (headings, lists, tables, code blocks, links, bold, blockquotes, horizontal rules). Avoid typographic or decorative Unicode symbols such as `§`, arrows, middots, em/en dashes, checkmarks, circled numbers, and emojis in prose and headings; use plain text or ASCII equivalents (such as `->`, `-`, section titles in quotes) instead, except in code, commands, or verbatim quotes.
 - Shared tracked files must not contain user-specific absolute paths; use repo-relative paths and sibling repo names.
 - Living documents such as rules, guides, and runbooks state only current behavior; history and rationale belong to commits, ADRs, changelogs, or archives.
 - Preserve append-only records such as ADRs and changelogs; correct them with an adjacent dated note.
