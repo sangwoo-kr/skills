@@ -80,7 +80,7 @@ sync.py profile --interactive true|false
 
 종료 코드: `0` 수렴, `1` 남은 항목 있음, `2` 사용 오류나 설정 JSON 파싱 실패(아무것도 쓰지 않는다).
 
-쓰기 규칙: 내용이 바뀔 때만 쓰고, 쓰기 전에 `<file>.bak.<timestamp>`를 남기고, symlink는 링크 대상에 쓰고, 우리 것이 아닌 키와 handler는 보존한다. 마지막 설치 해시는 `~/.agents/setup-machine/state.json`, 머신 프로파일은 `profile.json`에 있다.
+쓰기 규칙: 내용이 바뀔 때만 쓰고, 쓰기 전에 `<file>.bak.<timestamp>`를 남기고(파일마다 최근 1개만 두고 `apply`가 이전 것을 지운다. 다른 이름의 `.bak`은 건드리지 않는다), symlink는 링크 대상에 쓰고, 우리 것이 아닌 키와 handler는 보존한다. 마지막 설치 해시는 `~/.agents/setup-machine/state.json`, 머신 프로파일은 `profile.json`에 있다.
 
 ## Gotchas
 

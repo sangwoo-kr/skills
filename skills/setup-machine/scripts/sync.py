@@ -189,16 +189,26 @@ def read_bytes(path):
 
 
 class Writer:
-    """Writes only on change, backs up first, writes through symlinks."""
+    """Writes only on change, backs up first, writes through symlinks, keeps one backup per file."""
 
     def __init__(self):
         self.backups = []
         self.stamp = time.strftime("%Y%m%dT%H%M%S")
 
+    def prune(self, path):
+        folder, name = os.path.split(os.path.realpath(path))
+        if not os.path.isdir(folder):
+            return
+        # Only our own stamp format: other tools and people leave .bak files next to these too.
+        own = re.compile(re.escape(name) + r"\.bak\.\d{8}T\d{6}")
+        for old in sorted(n for n in os.listdir(folder) if own.fullmatch(n))[:-1]:
+            os.remove(os.path.join(folder, old))
+
     def write(self, path, data, mode=None):
         real = os.path.realpath(path)
         if os.path.exists(real):
             if read_bytes(real) == data:
+                self.prune(real)
                 if mode is not None and (os.stat(real).st_mode & 0o777) != mode:
                     os.chmod(real, mode)
                     return True
@@ -211,6 +221,7 @@ class Writer:
             f.write(data)
         if mode is not None:
             os.chmod(real, mode)
+        self.prune(real)
         return True
 
     def delete(self, path):
@@ -219,6 +230,7 @@ class Writer:
         shutil.copy2(real, backup)
         self.backups.append(backup)
         os.remove(real)
+        self.prune(real)
 
 
 # ---------- item reconcilers ----------
@@ -239,7 +251,7 @@ def file_item(mode, source, target, perm, state, writer, overwrite):
             files.pop(target, None)
             return "disabled", ["removed %s" % target]
         files[target] = sha(canonical)
-        changed = mode == "apply" and perm is not None and writer.write(target, canonical, perm)
+        changed = mode == "apply" and writer.write(target, canonical, perm)
         return "ok", (["chmod %s" % target] if changed else [])
     ours = files.get(target) == sha(current)
     if mode == "remove":
@@ -557,6 +569,8 @@ def run(argv):
             writer.write(settings_path, dump_json(settings_out))
         if "codex" in agents and agent_present("codex") and codex_out != (codex_cfg or {"hooks": {}}):
             writer.write(hooks_path, dump_json(codex_out))
+        writer.prune(settings_path)
+        writer.prune(hooks_path)
         writer.write(state_path, dump_json(state))
         writer.write(profile_path, dump_json(profile))
 

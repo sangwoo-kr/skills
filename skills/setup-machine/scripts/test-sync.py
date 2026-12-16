@@ -181,6 +181,35 @@ class FileComponents(unittest.TestCase):
         self.assertEqual(read(target), read(GLOBAL))
         self.assertEqual(len([b for b in self.e.backups() if "CLAUDE.md" in b]), 1)
 
+    def test_apply_keeps_only_latest_own_backup(self):
+        self.e.run("apply", "--only", FILES)
+        targets = [os.path.join(self.e.claude, "CLAUDE.md"), self.e.settings]
+        stamps = ["20260101T000000", "20260102T000000", "20260103T000000"]
+        foreign = [".bak", ".bak-cleanup", ".bak.mine", ".bak.20260101-000000"]
+        for target in targets:
+            for suffix in [".bak." + x for x in stamps] + foreign:
+                with open(target + suffix, "w") as f:
+                    f.write(suffix)
+
+        def suffixes(target):
+            folder, name = os.path.split(target)
+            return sorted(n[len(name):] for n in os.listdir(folder) if n.startswith(name + ".bak"))
+
+        everything = sorted([".bak." + x for x in stamps] + foreign)
+        self.e.run("check", "--only", FILES)
+        for target in targets:
+            self.assertEqual(suffixes(target), everything)
+        self.e.run("apply", "--only", FILES)
+        for target in targets:
+            self.assertEqual(suffixes(target), sorted([".bak." + stamps[-1]] + foreign))
+        with open(targets[0], "w") as f:
+            f.write("my own rules\n")
+        _, out, _ = self.e.run("apply", "--only", "global-config", "--overwrite", "global-config")
+        fresh = [b for b in out["backups"] if "CLAUDE.md" in b]
+        self.assertEqual(len(fresh), 1)
+        self.assertEqual(read(fresh[0]), "my own rules\n")
+        self.assertEqual(suffixes(targets[0]), sorted([fresh[0][fresh[0].index(".bak."):]] + foreign))
+
     def test_user_modified_preserved_until_overwrite(self):
         target = os.path.join(self.e.claude, "CLAUDE.md")
         with open(target, "w") as f:
