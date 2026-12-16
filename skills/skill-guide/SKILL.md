@@ -56,7 +56,7 @@ description: >
 | 1회용 | 둘 다 아니오 | 본문에 실행 경로 명시, 설치 목록에서 제외 | setup-herdr |
 
 - 수동 스킬은 모델이 Skill 도구로 부를 수 없다. 다른 스킬이 위임할 때는 설치된 SKILL.md를 직접 읽게 쓴다.
-- 1회용 스킬은 `marketplace.json`에 남겨 `npx skills use psw7205/skills@<name>`로 실행할 수 있게 한다. `skills use`는 push된 버전을 읽고 로컬 경로 형식은 받지 않는다.
+- 1회용 스킬은 `marketplace.json`에 남겨 `npx skills use sangwoo-kr/skills@<name>`로 실행할 수 있게 한다. `skills use`는 push된 버전을 읽고 로컬 경로 형식은 받지 않는다.
 - 단계는 실사용으로 다시 본다. `python3 -I "$SKILL_DIR/scripts/skill-usage.py" --skills-dir <레포>/skills`가 Claude Code transcript에서 스킬별 호출 수(모델 호출·사용자 `/` 호출)와 한 번도 안 불린 스킬을 낸다(`SKILL_DIR`은 이 SKILL.md가 있는 디렉토리, 기본 기간은 최근 90일). 상시인데 모델 호출이 0이면 description을 고치거나 수동으로 내리고, 사용자 호출만 있으면 수동 후보다. Codex 등 다른 에이전트의 호출은 잡히지 않는다.
 
 ## 작성 체크리스트

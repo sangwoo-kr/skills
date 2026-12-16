@@ -1,8 +1,8 @@
-# Agent Skills (`psw7205/skills`)
+# Agent Skills (`sangwoo-kr/skills`)
 
 **English** | [한국어](./README.ko.md)
 
-An open-source collection of **41 modular, agent-agnostic Agent Skills** for Claude Code, Codex CLI, OpenCode, and Antigravity. Packaged with `.claude-plugin/marketplace.json` for direct installation via `npx skills add psw7205/skills`.
+An open-source collection of **41 modular, agent-agnostic Agent Skills** for Claude Code, Codex CLI, OpenCode, and Antigravity. Packaged with `.claude-plugin/marketplace.json` for direct installation via `npx skills add sangwoo-kr/skills`.
 
 Rather than collecting loose prompt snippets, this repository codifies recurring engineering workflows into self-contained `SKILL.md` specifications paired with deterministic runtime scripts (`scripts/`) and reference documentation (`references/`) where needed.
 
@@ -17,13 +17,13 @@ Rather than collecting loose prompt snippets, this repository codifies recurring
 Install directly from GitHub:
 
 ```bash
-npx skills add psw7205/skills
+npx skills add sangwoo-kr/skills
 ```
 
 Install a single skill:
 
 ```bash
-npx skills add psw7205/skills --skill diff-review
+npx skills add sangwoo-kr/skills --skill diff-review
 ```
 
 Install globally across all supported agents from a local clone:
@@ -72,7 +72,7 @@ Categories below are human-facing navigation metadata matching `.claude-plugin/m
 
 ### Development Environment
 
-`(manual)` marks skills invoked explicitly via `/name` or `$name` (`disable-model-invocation: true`). `(one-off)` marks skills intended to be run on demand via `npx skills use psw7205/skills@<name>` without permanent installation.
+`(manual)` marks skills invoked explicitly via `/name` or `$name` (`disable-model-invocation: true`). `(one-off)` marks skills intended to be run on demand via `npx skills use sangwoo-kr/skills@<name>` without permanent installation.
 
 | Skill | Description | Example Triggers |
 |------|-------------|------------------|

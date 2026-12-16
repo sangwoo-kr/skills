@@ -1,8 +1,8 @@
-# Agent Skills (`psw7205/skills`)
+# Agent Skills (`sangwoo-kr/skills`)
 
 [English](./README.md) | **한국어**
 
-Claude Code, Codex CLI, OpenCode, Antigravity 등 여러 코딩 에이전트에서 재사용할 수 있는 41개의 모듈형 Agent Skills 컬렉션이다. `.claude-plugin/marketplace.json` 매니페스트로 패키징되어 `npx skills add psw7205/skills`로 설치할 수 있다.
+Claude Code, Codex CLI, OpenCode, Antigravity 등 여러 코딩 에이전트에서 재사용할 수 있는 41개의 모듈형 Agent Skills 컬렉션이다. `.claude-plugin/marketplace.json` 매니페스트로 패키징되어 `npx skills add sangwoo-kr/skills`로 설치할 수 있다.
 
 기여 전에는 [AGENTS.md](./AGENTS.md)를 먼저 확인한다.
 
@@ -40,7 +40,7 @@ Claude Code, Codex CLI, OpenCode, Antigravity 등 여러 코딩 에이전트에�
 
 ### 개발 환경
 
-`(수동)`은 모델이 자동 호출하지 않고 `/name`·`$name`으로만 실행하는 스킬, `(1회용)`은 설치하지 않고 `npx skills use psw7205/skills@<name>`이나 레포 파일로 실행하는 스킬이다.
+`(수동)`은 모델이 자동 호출하지 않고 `/name`·`$name`으로만 실행하는 스킬, `(1회용)`은 설치하지 않고 `npx skills use sangwoo-kr/skills@<name>`이나 레포 파일로 실행하는 스킬이다.
 
 | 스킬 | 설명 | 트리거 예시 |
 |------|------|------------|
@@ -88,13 +88,13 @@ Claude Code, Codex CLI, OpenCode, Antigravity 등 여러 코딩 에이전트에�
 GitHub에서 직접 설치:
 
 ```bash
-npx skills add psw7205/skills
+npx skills add sangwoo-kr/skills
 ```
 
 특정 스킬만 설치:
 
 ```bash
-npx skills add psw7205/skills --skill diff-review
+npx skills add sangwoo-kr/skills --skill diff-review
 ```
 
 전체 에이전트용 global 설치(로컬 클론 기준):
