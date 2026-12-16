@@ -25,6 +25,16 @@ KEYS = {
         "cmd-shift-k": "mod.open:quick-prompts",
         "cmd-alt-left": "mod.open:pane-edge-left",
         "cmd-alt-right": "mod.open:pane-edge-right",
+        "cmd-shift-\\": "pane.split:right",
+        "cmd-shift--": "pane.split:down",
+    }
+}
+# Herdr's default split keys, replaced by the two above. Removed only while they
+# still hold the default action, so a key the person rebound is left alone.
+REPLACED_KEYS = {
+    "global": {
+        "cmd-d": "pane.split:right",
+        "cmd-shift-d": "pane.split:down",
     }
 }
 LEGACY_MODS = ("pane-edge",)
@@ -47,6 +57,11 @@ def mod_drift():
 def key_drift(keys):
     return [(section, key, action) for section, binds in KEYS.items()
             for key, action in binds.items() if keys.get(section, {}).get(key) != action]
+
+
+def replaced_keys(keys):
+    return [(section, key) for section, binds in REPLACED_KEYS.items()
+            for key, action in binds.items() if keys.get(section, {}).get(key) == action]
 
 
 def herdr(*args):
@@ -87,11 +102,14 @@ def main():
     kdrift = key_drift(keys)
     for section, key, action in kdrift:
         print(f"key   {section} {key} -> {action} (now {keys.get(section, {}).get(key)})")
+    replaced = replaced_keys(keys)
+    for section, key in replaced:
+        print(f"key   {section} {key} -> removed (now {keys[section][key]})")
     legacy_sections = [s for s in LEGACY_KEY_SECTIONS if s in keys]
     for section in legacy_sections:
         print(f"key   legacy section {section}")
 
-    clean = not drift and not legacy_mods and not legacy_layouts and not kdrift and not legacy_sections
+    clean = not drift and not legacy_mods and not legacy_layouts and not kdrift and not replaced and not legacy_sections
     if args.mode == "check":
         print("in sync" if clean else "drift; run with apply")
         sys.exit(0 if clean else 1)
@@ -108,10 +126,12 @@ def main():
             path.unlink()
     for path in legacy_mods:
         shutil.rmtree(path)
-    if kdrift or legacy_sections:
+    if kdrift or replaced or legacy_sections:
         shutil.copyfile(kp, kp.with_name(f"keys.json.bak-{time.strftime('%Y%m%d-%H%M%S')}"))
         for section, key, action in kdrift:
             keys.setdefault(section, {})[key] = action
+        for section, key in replaced:
+            del keys[section][key]
         for section in legacy_sections:
             keys.pop(section, None)
         kp.write_text(json.dumps(keys, indent=2) + "\n")

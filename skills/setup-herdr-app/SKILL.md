@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 # setup-herdr-app
 
-원본은 이 스킬의 `mods/`이고, 앱에서 실제로 쓰는 위치(`~/.config/herdr-app`, 또는 `$HERDR_APP_HOME`)에는 `scripts/install.py`로만 배포한다. 앱 폴더의 mod를 직접 고치면 다음 설치 때 원본으로 덮어써진다. 프롬프트 문구를 바꿀 때도 이 스킬의 파일을 고친 뒤 설치한다. 모든 mod는 개인 레이아웃 복제 없이 `mod.open` 오버레이로 동작하므로 Herdr의 공식 `main` 레이아웃 업데이트를 그대로 받는다. `keys.json`은 사람의 파일이라 `install.py`의 `KEYS`에 있는 바인딩만 바꾸고, 바꾸기 전에 `keys.json.bak-<시각>`으로 백업한다.
+원본은 이 스킬의 `mods/`이고, 앱에서 실제로 쓰는 위치(`~/.config/herdr-app`, 또는 `$HERDR_APP_HOME`)에는 `scripts/install.py`로만 배포한다. 앱 폴더의 mod를 직접 고치면 다음 설치 때 원본으로 덮어써진다. 프롬프트 문구를 바꿀 때도 이 스킬의 파일을 고친 뒤 설치한다. 모든 mod는 개인 레이아웃 복제 없이 `mod.open` 오버레이로 동작하므로 Herdr의 공식 `main` 레이아웃 업데이트를 그대로 받는다. `keys.json`은 사람의 파일이라 `install.py`의 `KEYS`에 있는 바인딩만 바꾸고 `REPLACED_KEYS`에 있는 기본 바인딩만 지우며, 바꾸기 전에 `keys.json.bak-<시각>`으로 백업한다.
 
 `SKILL_DIR`은 이 SKILL.md가 있는 디렉토리다. 셸 상태가 호출 간에 유지되지 않으므로 스크립트 절대 경로를 매번 쓴다.
 
@@ -27,6 +27,7 @@ python3 -I "$SKILL_DIR/scripts/install.py" apply    # mod 복사 → 구 커스�
   - `main.js`: `1`~`9` 숫자키, `↑↓`(`j`/`k`)+`Enter`, 또는 클릭으로 포커스된 에이전트에 `text`를 보내고 완료되면 닫힌다.
 - `mods/close-guard/`: `cmd-w`를 `mod.open:close-guard`로 바꿔 탭 닫기가 이 mod를 거치게 한다. 화면에 보이지 않는 1px 오버레이로 열렸다가 바로 닫힌다.
 - `mods/pane-edge-left/`, `mods/pane-edge-right/`: `keys.json`의 `global` 섹션에서 `cmd-alt-left`/`cmd-alt-right`를 각각 `mod.open:pane-edge-left`/`mod.open:pane-edge-right`로 바꾼다. 화면에 보이지 않는 1px 오버레이로 열려 pane/탭 이동을 끝낸 뒤 `finally`에서 닫힌다. 레이아웃에 종속되지 않아 `main`을 비롯한 모든 레이아웃에서 동일하게 동작한다.
+- 분할 키: Ghostty와 같게 `cmd-shift-\`(`cmd+|`)를 `pane.split:right`, `cmd-shift--`(`cmd+_`)를 `pane.split:down`으로 둔다. Herdr 기본 분할 키 `cmd-d`·`cmd-shift-d`는 기본 동작 그대로일 때만 지우고, 다른 동작으로 바꿔 둔 키는 건드리지 않는다.
 - 구 버전 정리: 이전 클론 방식의 `layouts/main-prompts.json`, `layouts/main-pane-edge.json`, `mods/pane-edge/`, `keys.json`의 `layout:main-prompts`·`layout:main-pane-edge` 섹션이 남아 있으면 `apply`가 `main` 레이아웃으로 전환한 뒤 정리한다.
 
 ## 확인
