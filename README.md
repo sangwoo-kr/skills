@@ -2,7 +2,7 @@
 
 **English** | [한국어](./README.ko.md)
 
-An open-source collection of **41 modular, agent-agnostic Agent Skills** for Claude Code, Codex CLI, OpenCode, and Antigravity. Packaged with `.claude-plugin/marketplace.json` for direct installation via `npx skills add sangwoo-kr/skills`.
+An open-source collection of **42 modular, agent-agnostic Agent Skills** for Claude Code, Codex CLI, OpenCode, and Antigravity. Packaged with `.claude-plugin/marketplace.json` for direct installation via `npx skills add sangwoo-kr/skills`.
 
 Rather than collecting loose prompt snippets, this repository codifies recurring engineering workflows into self-contained `SKILL.md` specifications paired with deterministic runtime scripts (`scripts/`) and reference documentation (`references/`) where needed.
 
@@ -69,6 +69,7 @@ Categories below are human-facing navigation metadata matching `.claude-plugin/m
 | `session-cost-audit` | Aggregates Claude Code transcript token usage into cost-equation terms (turns, context size, cache-rebuild triggers, tool output, subagent models, effort) and anti-pattern flags | `"session cost audit"`, `"where do my tokens go"`, `"세션 비용 분석"` |
 | `repo-prd-sync` | Guardrails for manual pull-in, back-sync, and drift checks between an implementation repo and a PRD/design repo | `"repo prd sync"`, `"sync PRD with repo"`, `"PRD 반영"` |
 | `figma-spec-sync` | Routes Figma spec sync from mechanical snapshot extraction (Markdown + PNG) and structural delta to implementation alignment plans | `"figma sync"`, `"figma 뭐 바뀌었나"`, `"figma 스냅샷 받아"` |
+| `in-your-own-words` | `(manual)` Restates in your own words what you think the user's goals are and what problem they are trying to solve | `"/in-your-own-words"` |
 
 ### Development Environment
 

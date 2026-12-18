@@ -35,7 +35,8 @@
         "./skills/session-bridge",
         "./skills/session-cost-audit",
         "./skills/repo-prd-sync",
-        "./skills/figma-spec-sync"
+        "./skills/figma-spec-sync",
+        "./skills/in-your-own-words"
       ]
     },
     {

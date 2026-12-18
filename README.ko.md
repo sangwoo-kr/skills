@@ -2,7 +2,7 @@
 
 [English](./README.md) | **한국어**
 
-Claude Code, Codex CLI, OpenCode, Antigravity 등 여러 코딩 에이전트에서 재사용할 수 있는 41개의 모듈형 Agent Skills 컬렉션이다. `.claude-plugin/marketplace.json` 매니페스트로 패키징되어 `npx skills add sangwoo-kr/skills`로 설치할 수 있다.
+Claude Code, Codex CLI, OpenCode, Antigravity 등 여러 코딩 에이전트에서 재사용할 수 있는 42개의 모듈형 Agent Skills 컬렉션이다. `.claude-plugin/marketplace.json` 매니페스트로 패키징되어 `npx skills add sangwoo-kr/skills`로 설치할 수 있다.
 
 기여 전에는 [AGENTS.md](./AGENTS.md)를 먼저 확인한다.
 
@@ -37,6 +37,7 @@ Claude Code, Codex CLI, OpenCode, Antigravity 등 여러 코딩 에이전트에�
 | `session-cost-audit` | Claude Code transcript 토큰 집계 → 비용 방정식 항(요청/턴·컨텍스트·cache 재구축 원인·도구 출력·subagent 모델·effort)과 anti-pattern flag 보고 | "세션 비용 분석", "토큰 어디서 새", "캐시 미스 확인", "cost dashboard" |
 | `repo-prd-sync` | 구현 repo와 PRD/design repo 사이의 수동 pull-in/back-sync 가드레일 | "PRD 반영", "repo prd sync", "sync PRD with repo" |
 | `figma-spec-sync` | Figma 기획 파일 → 기계 추출 스냅샷(md+PNG) → 구조 delta → 구현 대조 → 정합 plan(대조표) 라우팅. version 게이트로 미반영 pull 판정 | "figma 뭐 바뀌었나", "figma 스냅샷 받아", "figma 변경으로 계획 세워줘", "figma sync" |
+| `in-your-own-words` | (수동) 사용자의 목표와 해결하려는 문제를 에이전트 자신의 말로 다시 정리 | `"/in-your-own-words"` |
 
 ### 개발 환경
 
