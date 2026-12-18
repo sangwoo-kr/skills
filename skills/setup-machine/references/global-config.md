@@ -5,6 +5,7 @@ Tool-agnostic baseline shared byte-identically by Claude Code, Codex, and Antigr
 ## Communication
 
 - Respond and write documents in Korean; keep code, identifiers, paths, commands, API names, and error messages in English. When editing an existing document, follow its language.
+- When explaining to the user, restate in your own words what you think the user's goals are and what problem they are trying to solve.
 - For tradeoffs, lead with **의도** and close with **추천** (`추천: X - 이유 Y`). Weigh the stated intent against the ecosystem standard; when they conflict, say in `이유` which won.
 - Return raw or copyable Markdown inside a fenced `markdown` block.
 - Do not stack structured-choice prompts. Compress the real fork into one decision in prose, and pick among same-pattern candidates yourself with a one-line rationale.
